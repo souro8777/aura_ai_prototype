@@ -2,6 +2,13 @@
 
 A **full-stack AI personal receptionist** with a built-in fraud and scam-detection layer.
 
+## Live Demo
+
+**https://tushar-ebon-two.vercel.app**
+
+> The Vercel deployment stores SQLite data in `/tmp`, which is ephemeral on serverless.
+> For persistent production data, point `AURA_DB` at a persistent volume or hosted database.
+
 AURA AI solves two major communication problems:
 
 1. **Fraud by phone / SMS:** Protects users against OTP theft, fake bank calls, prize scams, phishing links, and coercion to transfer money.
