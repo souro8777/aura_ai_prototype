@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Theme tokens.
+   Static brand colors live in @theme; the palette that changes
+   between Dark / Light mode is exposed through CSS variables so
+   every Tailwind utility (bg-surface, text-sub, border-custom...)
+   follows the active theme automatically.
+---------------------------------------------------------------- */
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+
+  --color-surface: var(--c-surface);
+  --color-sidebar: var(--c-sidebar);
+  --color-custom: var(--c-border);
+  --color-main: var(--c-main);
+  --color-sub: var(--c-sub);
+
+  --color-violet-accent: #8b5cf6;
+  --color-electric-blue: #38bdf8;
+}
+
+:root {
+  /* Dark theme defaults (Deep Midnight) */
+  --c-surface: #101628;
+  --c-sidebar: #0b0e1b;
+  --c-border: #243054;
+  --c-main: #e9d5ff;
+  --c-sub: #c4b5fd;
+  --c-body: #080a12;
+}
+
+body.light-theme {
+  /* Light theme (Crisp White & Sky Blue) */
+  --c-surface: #f0f9ff;
+  --c-sidebar: #f8fafc;
+  --c-border: #bae6fd;
+  --c-main: #0c4a6e;
+  --c-sub: #475569;
+  --c-body: #ffffff;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--c-body);
+  color: var(--c-main);
+}
+
+/* Brand gradient headline */
+.brand-gradient-text {
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 35%, #38bdf8 70%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body.light-theme .brand-gradient-text {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary brand button */
+.brand-btn-primary {
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 35%, #38bdf8 70%, #06b6d4 100%);
+  color: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+body.light-theme .brand-btn-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+}
+.brand-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+}
+.brand-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Floating feature cards */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.floating-card {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Collapsible expander styling */
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+details[open] summary svg.chevron {
+  transform: rotate(180deg);
+}
+details svg.chevron {
+  transition: transform 0.2s ease;
+}
+
+/* Glassmorphism scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}

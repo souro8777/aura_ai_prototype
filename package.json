@@ -1,0 +1,19 @@
+{
+  "name": "aura-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "AURA AI - full-stack AI receptionist with fraud/scam detection (Express + React)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c violet,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "start": "npm run start -w backend",
+    "build": "npm run build -w frontend",
+    "test": "npm test -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
