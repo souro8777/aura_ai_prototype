@@ -2,7 +2,11 @@
   "name": "aura-ai",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "description": "AURA AI - full-stack AI receptionist with fraud/scam detection (Express + React)",
+  "engines": {
+    "node": "24.x"
+  },
   "workspaces": [
     "backend",
     "frontend"

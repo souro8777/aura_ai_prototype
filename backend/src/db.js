@@ -10,9 +10,17 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-/** Default database location: backend/data/aura.db (overridable via AURA_DB). */
+/**
+ * Default database location:
+ *   - local:     backend/data/aura.db (overridable via AURA_DB)
+ *   - serverless: /tmp/aura.db (the deployment filesystem is read-only)
+ */
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+);
 export const DEFAULT_DB_PATH =
-  process.env.AURA_DB || path.join(HERE, "..", "data", "aura.db");
+  process.env.AURA_DB ||
+  (IS_SERVERLESS ? "/tmp/aura.db" : path.join(HERE, "..", "data", "aura.db"));
 
 /** Availability options (matches the original acceptance checks). */
 export const AVAILABILITY_OPTIONS = ["Available", "Busy", "Do Not Disturb"];
